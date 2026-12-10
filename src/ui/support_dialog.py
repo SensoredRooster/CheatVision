@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from src.support import (
+    SAFETY_TIP,
     SESSION_ID,
     create_support_bundle,
     health_snapshot,
@@ -69,6 +70,10 @@ class SupportDialog(QDialog):
         )
         privacy.setWordWrap(True)
         layout.addWidget(privacy)
+
+        safety = QLabel(SAFETY_TIP)
+        safety.setWordWrap(True)
+        layout.addWidget(safety)
 
         session = QLabel(f"Session ID: {SESSION_ID}")
         session.setTextInteractionFlags(Qt.TextSelectableByMouse)
