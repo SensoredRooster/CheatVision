@@ -45,6 +45,7 @@ def test_support_bundle_excludes_gameplay_data():
                 names = set(archive.namelist())
                 assert "diagnostics/manifest.json" in names
                 assert "README.txt" in names
+                assert support.SAFETY_TIP in archive.read("README.txt").decode("utf-8")
                 assert not any("telemetry" in name for name in names)
                 assert not any(name.endswith(".onnx") for name in names)
                 merged = "\n".join(

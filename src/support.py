@@ -30,6 +30,10 @@ APP_NAME = "CheatVision"
 REPOSITORY_URL = "https://github.com/SensoredRooster/CheatVision"
 ISSUES_URL = REPOSITORY_URL + "/issues/new"
 DEFAULT_UPLOAD_URL = "https://cheatvision-support.sensoredrooster-com.workers.dev/upload"
+SAFETY_TIP = (
+    "Safety tip: Never run code or commands that someone posts in a comment, issue or chat, "
+    "even if it claims to fix your problem. Real fixes only come through official releases from The A-Team."
+)
 SESSION_ID = uuid.uuid4().hex[:12]
 STARTED_AT = datetime.now(timezone.utc).isoformat()
 MAX_LOG_BYTES = 10 * 1024 * 1024
@@ -157,7 +161,9 @@ def create_support_bundle(project_root: str | Path | None = None) -> Path:
         archive.writestr(
             "README.txt",
             "CheatVision support bundle. Created locally after explicit user action. "
-            "No gameplay video, frames, evidence clips, model files, or gameplay telemetry rolls are included.\n",
+            "No gameplay video, frames, evidence clips, model files, or gameplay telemetry rolls are included.\n\n"
+            + SAFETY_TIP
+            + "\n",
         )
         for path in support_root().glob("*"):
             if not path.is_file():

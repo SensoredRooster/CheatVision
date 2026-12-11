@@ -21,6 +21,10 @@ CheatVision includes a local-first support system for tester and developer diagn
 - Per-IP upload rate limiting and ZIP validation
 - Windows CI for compilation/tests
 
+## Safety
+
+Safety tip: Never run code or commands that someone posts in a comment, issue or chat, even if it claims to fix your problem. Real fixes only come through official releases from The A-Team.
+
 ## Privacy
 
 Nothing uploads automatically.
