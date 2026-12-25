@@ -196,6 +196,17 @@ class ControlBar(QWidget):
         self.support_btn.clicked.connect(self.supportRequested.emit)
         layout.addWidget(self.support_btn)
 
+        # Send to Dev tab in the top bar: opens the same Support & Diagnostics dialog,
+        # where a redacted support bundle is created, saved or sent to the developer.
+        self.send_to_dev_btn = QPushButton("SEND TO DEV")
+        self.send_to_dev_btn.setObjectName("SendToDevButton")
+        self.send_to_dev_btn.setFixedHeight(26)
+        self.send_to_dev_btn.setToolTip("Send to Dev: open Support & Diagnostics to review a redacted diagnostics bundle.")
+        self.send_to_dev_btn.setAccessibleName("Send to Dev")
+        self.send_to_dev_btn.clicked.connect(self.supportRequested.emit)
+        layout.addSpacing(6)
+        layout.addWidget(self.send_to_dev_btn)
+
         self.analyze_display_checkbox = QCheckBox("Analyze this display anyway")
         self.analyze_display_checkbox.setToolTip(
             "Live capture does not run YOLO player detection by default."
